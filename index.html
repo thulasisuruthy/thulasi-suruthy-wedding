@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Thulasi & Suruthy | Wedding Invitation</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #f5f3e9;
+    color: #405443;
+    text-align: center;
+}
+
+.hero {
+    min-height: 100vh;
+    padding: 70px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+      linear-gradient(rgba(29,53,39,.65),rgba(29,53,39,.65)),
+      url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600')
+      center/cover;
+    color: white;
+}
+
+.small {
+    letter-spacing: 5px;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(42px, 9vw, 75px);
+    font-weight: normal;
+    margin: 30px 0;
+}
+
+.amp {
+    color: #e4d1a1;
+    font-style: italic;
+}
+
+.hero p {
+    line-height: 2;
+    font-size: 17px;
+}
+
+.button {
+    display: inline-block;
+    margin: 15px 7px;
+    padding: 13px 25px;
+    background: #526c56;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+}
+
+.section {
+    padding: 65px 20px;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: #526c56;
+    font-weight: normal;
+}
+
+.names {
+    font-size: 38px;
+    margin: 25px;
+    color: #526c56;
+}
+
+.card {
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 35px 20px;
+    background: #fffdf6;
+    border: 1px solid #d8d1b7;
+    border-radius: 12px;
+    line-height: 2.2;
+}
+
+#countdown {
+    font-size: 22px;
+    color: #526c56;
+    margin-top: 20px;
+}
+
+footer {
+    background: #405443;
+    color: white;
+    padding: 40px 20px;
+    line-height: 2;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+
+<div class="small">Together with our families</div>
+
+<p style="margin-top:35px">We joyfully invite you to celebrate</p>
+
+<h1>
+Thulasi <span class="amp">&</span> Suruthy
+</h1>
+
+<p>
+Two hearts, one beautiful journey.<br>
+Join us as we begin our forever.
+</p>
+
+<div style="margin-top:35px">
+<div class="small">January 17, 2027</div>
+<h2 style="color:#e4d1a1;margin-top:15px">
+Our Wedding Celebration
+</h2>
+</div>
+
+<a href="#details" class="button"
+style="background:#e4d1a1;color:#405443">
+View Invitation
+</a>
+
+</section>
+
+<section class="section">
+
+<p id="greeting">Dear Guest,</p>
+
+<h2 style="margin-top:20px">A Beautiful Beginning</h2>
+
+<p style="max-width:600px;margin:auto;line-height:2">
+With hearts full of love and happiness,
+we invite you to be part of our special day
+as we celebrate the beginning of our journey together.
+Your presence and blessings will make this occasion
+truly unforgettable.
+</p>
+
+<div class="names">
+Thulasi <span class="amp">&</span> Suruthy
+</div>
+
+</section>
+
+<section class="section" id="details">
+
+<h2>Wedding Details</h2>
+
+<div class="card">
+
+<p>🌿 DATE</p>
+<h3>17 January 2027</h3>
+<p>Sunday</p>
+
+<br>
+
+<p>📍 VENUE</p>
+<h3>Villa Crystals</h3>
+
+<a class="button"
+href="https://www.google.com/maps/search/?api=1&query=Villa+Crystals+Sri+Lanka"
+target="_blank">
+View Location
+</a>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>Counting Down to Forever</h2>
+
+<div id="countdown">Loading...</div>
+
+</section>
+
+<section class="section">
+
+<h2>We Would Love to See You!</h2>
+
+<p style="line-height:2">
+Your presence would mean the world to us.<br>
+Please let us know if you can join us.
+</p>
+
+<a class="button"
+href="https://wa.me/94778632709?text=Hello%20Thulasi%20%26%20Suruthy!%20I%20would%20love%20to%20attend%20your%20wedding."
+target="_blank">
+Confirm Attendance – RSVP
+</a>
+
+</section>
+
+<footer>
+
+<p>With Love & Happiness</p>
+
+<h2 style="color:#e4d1a1">
+Thulasi & Suruthy ❤️
+</h2>
+
+<p>17.01.2027</p>
+
+</footer>
+
+<script>
+
+// Personalised guest greeting
+
+const params = new URLSearchParams(window.location.search);
+const guest = params.get("n") || "Guest";
+const prefix = params.get("p") || "Dear";
+
+document.getElementById("greeting").innerText =
+prefix + " " + guest + " ❤️";
+
+// Wedding countdown
+
+const weddingDate = new Date("2027-01-17T00:00:00").getTime();
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = weddingDate - now;
+
+    if (distance <= 0) {
+        document.getElementById("countdown").innerText =
+        "Our beautiful day has arrived! ❤️";
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+    days + " Days<br>" +
+    hours + " Hours : " +
+    minutes + " Minutes : " +
+    seconds + " Seconds";
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
+</html>
